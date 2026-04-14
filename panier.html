@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier - ModeHomme</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo h1 { font-size: 1.5rem; color: #1a1a1a; }
+        .logo span { color: #2c5f2d; }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+        .nav-links a:hover { color: #2c5f2d; }
+        .cart-icon {
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: #333;
+            position: relative;
+        }
+        #cart-count {
+            background: #2c5f2d;
+            color: white;
+            border-radius: 50%;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.7rem;
+            position: absolute;
+            top: -8px;
+            right: -12px;
+        }
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .cart-page {
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 70vh;
+        }
+        .cart-page h2 {
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        .cart-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+        .cart-items {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .cart-header {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 0.5fr;
+            background: #f8f9fa;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 0.5fr;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .item-info {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .item-info img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .quantity-controls button {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff4444;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        .cart-summary {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        .summary-row.total {
+            border-top: 2px solid #eee;
+            padding-top: 1rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .checkout-btn {
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 15px;
+        }
+        .continue-shopping {
+            display: inline-block;
+            background: #2c5f2d;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        footer {
+            background: #1a1a1a;
+            color: white;
+            margin-top: 3rem;
+            padding: 2rem;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .cart-container { grid-template-columns: 1fr; }
+            .cart-header { display: none; }
+            .cart-item { grid-template-columns: 1fr; gap: 1rem; text-align: center; }
+            .item-info { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo"><h1>Mode<span>Homme</span></h1></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="produits.html">Collection</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="panier.html" class="cart-icon">🛒 <span id="cart-count">0</span></a>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="cart-page">
+        <h2>🛍️ Mon Panier</h2>
+        <div id="cart-content"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ModeHomme - Tous droits réservés</p>
+    </footer>
+
+    <script>
+        // ========== FONCTIONS PANIER ==========
+        
+        // Récupérer le panier
+        function getCart() {
+            const cart = localStorage.getItem('cart');
+            console.log('Panier récupéré:', cart);
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        // Sauvegarder le panier
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        // Mettre à jour le compteur
+        function updateCartCount() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) cartCount.textContent = totalItems;
+        }
+
+        // Modifier la quantité
+        function updateQuantity(productId, newQuantity) {
+            let cart = getCart();
+            if (newQuantity <= 0) {
+                cart = cart.filter(item => item.id !== productId);
+            } else {
+                const item = cart.find(item => item.id === productId);
+                if (item) item.quantity = newQuantity;
+            }
+            saveCart(cart);
+            renderCart();
+        }
+
+        // Supprimer un article
+        function removeItem(productId) {
+            let cart = getCart();
+            cart = cart.filter(item => item.id !== productId);
+            saveCart(cart);
+            renderCart();
+        }
+
+        // Vider le panier
+        function clearCart() {
+            if (confirm('Vider votre panier ?')) {
+                localStorage.removeItem('cart');
+                renderCart();
+                updateCartCount();
+            }
+        }
+
+        // Passer la commande
+        function proceedToCheckout() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('Votre panier est vide');
+                return;
+            }
+            window.location.href = 'chek.html';
+        }
+
+        // Afficher le panier
+        function renderCart() {
+            const container = document.getElementById('cart-content');
+            const cart = getCart();
+            
+            console.log('Affichage du panier:', cart);
+            
+            if (!cart || cart.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <p>🛒 Votre panier est vide</p>
+                        <a href="produits.html" class="continue-shopping">Continuer mes achats</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = subtotal > 100 ? 0 : 5.99;
+            const total = subtotal + shipping;
+            
+            container.innerHTML = `
+                <div class="cart-container">
+                    <div class="cart-items">
+                        <div class="cart-header">
+                            <span>Produit</span>
+                            <span>Prix</span>
+                            <span>Quantité</span>
+                            <span>Action</span>
+                        </div>
+                        ${cart.map(item => `
+                            <div class="cart-item">
+                                <div class="item-info">
+                                    <img src="${item.image}" onerror="this.src='https://via.placeholder.com/70'">
+                                    <div>
+                                        <strong>${item.name}</strong><br>
+                                        <small>${item.price.toFixed(2)} €</small>
+                                    </div>
+                                </div>
+                                <div>${item.price.toFixed(2)} €</div>
+                                <div class="quantity-controls">
+                                    <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                                    <span>${item.quantity}</span>
+                                    <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                                </div>
+                                <button onclick="removeItem(${item.id})" class="remove-item">🗑️</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="cart-summary">
+                        <h3>Résumé</h3>
+                        <div class="summary-row">
+                            <span>Sous-total</span>
+                            <span>${subtotal.toFixed(2)} €</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Livraison</span>
+                            <span>${shipping === 0 ? 'Gratuite' : shipping.toFixed(2) + ' €'}</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span>${total.toFixed(2)} €</span>
+                        </div>
+                        <button onclick="proceedToCheckout()" class="checkout-btn">Passer la commande</button>
+                        <button onclick="clearCart()" style="width:100%; margin-top:0.5rem; padding:0.5rem; background:#f0f0f0; border:none; border-radius:8px; cursor:pointer;">Vider le panier</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Menu mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.querySelector('.nav-links');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                if (navLinks.style.display === 'flex') {
+                    navLinks.style.display = 'none';
+                } else {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '70px';
+                    navLinks.style.left = '0';
+                    navLinks.style.width = '100%';
+                    navLinks.style.backgroundColor = 'white';
+                    navLinks.style.padding = '1rem';
+                }
+            });
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Page panier chargée');
+            updateCartCount();
+            renderCart();
+        });
+    </script>
+</body>
+</html>

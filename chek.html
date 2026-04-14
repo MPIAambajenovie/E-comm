@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement - ModeHomme</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .logo span {
+            color: #2c5f2d;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2c5f2d;
+        }
+
+        .cart-icon {
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: #333;
+            position: relative;
+        }
+
+        #cart-count {
+            background: #2c5f2d;
+            color: white;
+            border-radius: 50%;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.7rem;
+            position: absolute;
+            top: -8px;
+            right: -12px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .checkout-page {
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .checkout-page h2 {
+            color: white;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+        }
+
+        .checkout-form {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-section h3 {
+            margin-bottom: 1.5rem;
+            color: #2c5f2d;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2c5f2d;
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 0.8rem;
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .payment-method.selected {
+            background: #e8f5e9;
+            border-color: #2c5f2d;
+        }
+
+        .payment-method input {
+            display: none;
+        }
+
+        .credit-card {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .card-chip {
+            width: 50px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700, #ffb347);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-number {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            font-family: monospace;
+        }
+
+        .card-details-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+
+        .card-label {
+            font-size: 0.7rem;
+            opacity: 0.7;
+        }
+
+        .card-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .card-input-group {
+            margin-bottom: 1rem;
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .order-summary h3 {
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2c5f2d;
+        }
+
+        .cart-items-summary {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item-summary {
+            display: flex;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-summary img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-item-summary .details {
+            flex: 1;
+        }
+
+        .cart-item-summary .name {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .summary-row.total {
+            border-top: 2px solid #eee;
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #2c5f2d;
+        }
+
+        .confirm-btn {
+            background: linear-gradient(135deg, #2c5f2d, #1e3b1f);
+            color: white;
+            border: none;
+            padding: 1rem;
+            width: 100%;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(44, 95, 45, 0.3);
+        }
+
+        .security-badge {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .empty-cart {
+            background: white;
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            margin-top: 4rem;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .checkout-container { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .card-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Mode<span>Homme</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="produits.html">Collection</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="panier.html" class="cart-icon">🛒 <span id="cart-count">0</span></a>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="checkout-page">
+        <h2>💳 Finaliser ma commande</h2>
+        <div id="checkout-content"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 ModeHomme - Tous droits réservés</p>
+    </footer>
+     <script>
+               // ========== FONCTIONS PANIER ==========
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+}
+
+function updateCartCount() {
+    const cart = getCart();
+    const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const countEl = document.getElementById('cart-count');
+    if (countEl) countEl.textContent = total;
+}
+
+function calculateTotals(cart) {
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const shipping = subtotal > 100 ? 0 : 5.99;
+    return { subtotal, shipping, total: subtotal + shipping };
+}
+
+// ========== FONCTIONS CARTE BANCAIRE ==========
+function formatCardNumber(input) {
+    let value = input.value.replace(/\s/g, '');
+    if (value.length > 16) value = value.slice(0, 16);
+    value = value.replace(/(\d{4})/g, '$1 ').trim();
+    input.value = value;
+    updateVirtualCard();
+}
+
+function updateVirtualCard() {
+    const cardNumber = document.getElementById('card-number')?.value || '';
+    const cardName = document.getElementById('card-name')?.value || 'VOTRE NOM';
+    const cardExpiry = document.getElementById('card-expiry')?.value || 'MM/AA';
+    
+    let displayNumber = cardNumber.replace(/\s/g, '');
+    if (displayNumber.length > 4) {
+        displayNumber = '•••• •••• •••• ' + displayNumber.slice(-4);
+    }
+    
+    const numEl = document.getElementById('display-card-number');
+    const nameEl = document.getElementById('display-card-name');
+    const expEl = document.getElementById('display-card-expiry');
+    
+    if (numEl) numEl.textContent = displayNumber || '**** **** **** ****';
+    if (nameEl) nameEl.textContent = cardName.toUpperCase();
+    if (expEl) expEl.textContent = cardExpiry;
+}
+
+// ========== AFFICHAGE DE LA PAGE DE PAIEMENT ==========
+function renderCheckout() {
+    const container = document.getElementById('checkout-content');
+    const cart = getCart();
+
+    if (cart.length === 0) {
+        container.innerHTML = `
+            <div style="background:white; padding:3rem; text-align:center; border-radius:24px;">
+                <p>🛒 Votre panier est vide</p>
+                <a href="produits.html" style="display:inline-block; margin-top:1rem; background:#2c5f2d; color:white; padding:0.8rem 1.5rem; border-radius:12px; text-decoration:none;">Continuer mes achats</a>
+            </div>
+        `;
+        return;
+    }
+
+    const { subtotal, shipping, total } = calculateTotals(cart);
+
+    container.innerHTML = `
+        <div class="checkout-container">
+            <form class="checkout-form" id="payment-form">
+                <div class="form-section">
+                    <h3>📋 Informations personnelles</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Prénom *</label>
+                            <input type="text" id="firstname" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nom *</label>
+                            <input type="text" id="lastname" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone *</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>📍 Adresse de livraison</h3>
+                    <div class="form-group">
+                        <label>Adresse *</label>
+                        <input type="text" id="address" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Code postal *</label>
+                            <input type="text" id="zipcode" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ville *</label>
+                            <input type="text" id="city" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Pays *</label>
+                        <select id="country" required>
+                            <option value="">Sélectionner</option>
+                            <option value="France">France</option>
+                            <option value="Belgique">Belgique</option>
+                            <option value="Suisse">Suisse</option>
+                            <option value="RDC">République Démocratique du Congo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>💳 Paiement</h3>
+                    <div class="payment-section">
+                        <div class="payment-methods">
+                            <div class="payment-method selected" data-method="card">
+                                <input type="radio" name="payment" value="card" checked> 💳 Carte bancaire
+                            </div>
+                            <div class="payment-method" data-method="paypal">
+                                <input type="radio" name="payment" value="paypal"> 📱 PayPal
+                            </div>
+                        </div>
+
+                        <div id="card-payment">
+                            <div class="credit-card">
+                                <div class="card-chip"></div>
+                                <div class="card-number" id="display-card-number">**** **** **** ****</div>
+                                <div class="card-details-row">
+                                    <div>
+                                        <div class="card-label">Titulaire</div>
+                                        <div class="card-value" id="display-card-name">VOTRE NOM</div>
+                                    </div>
+                                    <div>
+                                        <div class="card-label">Expiration</div>
+                                        <div class="card-value" id="display-card-expiry">MM/AA</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-input-group">
+                                <label style="color:white;">Numéro de carte</label>
+                                <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCardNumber(this)">
+                            </div>
+                            <div class="card-input-group">
+                                <label style="color:white;">Nom du titulaire</label>
+                                <input type="text" id="card-name" placeholder="JEAN DUPONT">
+                            </div>
+                            <div class="card-row">
+                                <div class="card-input-group">
+                                    <label style="color:white;">Expiration</label>
+                                    <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5">
+                                </div>
+                                <div class="card-input-group">
+                                    <label style="color:white;">CVV</label>
+                                    <input type="text" id="card-cvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="paypal-payment" style="display:none; text-align:center; padding:2rem;">
+                            <p>🔵 Vous serez redirigé vers PayPal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="confirm-btn">✅ Payer ${total.toFixed(2)} €</button>
+                <div class="security-badge">🔒 Paiement 100% sécurisé</div>
+            </form>
+
+            <div class="order-summary">
+                <h3>📦 Récapitulatif</h3>
+                <div class="cart-items-summary">
+                    ${cart.map(item => `
+                        <div class="cart-item-summary">
+                            <img src="${item.image}" onerror="this.src='https://via.placeholder.com/50'">
+                            <div class="details">
+                                <div class="name">${item.name}</div>
+                                <div>${item.price.toFixed(2)} € x ${item.quantity}</div>
+                            </div>
+                            <div>${(item.price * item.quantity).toFixed(2)} €</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="summary-row">
+                    <span>Sous-total</span>
+                    <span>${subtotal.toFixed(2)} €</span>
+                </div>
+                <div class="summary-row">
+                    <span>Livraison</span>
+                    <span>${shipping === 0 ? 'Gratuite' : shipping.toFixed(2) + ' €'}</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>${total.toFixed(2)} €</span>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Gestion méthodes de paiement
+    const methods = document.querySelectorAll('.payment-method');
+    const cardPayment = document.getElementById('card-payment');
+    const paypalPayment = document.getElementById('paypal-payment');
+
+    methods.forEach(method => {
+        method.addEventListener('click', () => {
+            methods.forEach(m => m.classList.remove('selected'));
+            method.classList.add('selected');
+            const isCard = method.dataset.method === 'card';
+            if (cardPayment) cardPayment.style.display = isCard ? 'block' : 'none';
+            if (paypalPayment) paypalPayment.style.display = isCard ? 'none' : 'block';
+        });
+    });
+
+    // Mise à jour carte virtuelle
+    const cardNumber = document.getElementById('card-number');
+    const cardName = document.getElementById('card-name');
+    const cardExpiry = document.getElementById('card-expiry');
+    
+    if (cardNumber) cardNumber.addEventListener('input', () => updateVirtualCard());
+    if (cardName) cardName.addEventListener('input', () => updateVirtualCard());
+    if (cardExpiry) cardExpiry.addEventListener('input', () => updateVirtualCard());
+
+    // Soumission du formulaire
+    const form = document.getElementById('payment-form');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const required = ['firstname', 'lastname', 'email', 'phone', 'address', 'zipcode', 'city', 'country'];
+        let valid = true;
+        required.forEach(field => {
+            const input = document.getElementById(field);
+            if (!input.value.trim()) {
+                input.style.borderColor = 'red';
+                valid = false;
+            } else {
+                input.style.borderColor = '#e0e0e0';
+            }
+        });
+        
+        if (!valid) {
+            alert('Veuillez remplir tous les champs obligatoires');
+            return;
+        }
+        
+        const order = {
+            id: 'CMD-' + Date.now(),
+            date: new Date().toLocaleString(),
+            customer: {
+                firstname: document.getElementById('firstname').value,
+                lastname: document.getElementById('lastname').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value
+            },
+            address: {
+                address: document.getElementById('address').value,
+                zipcode: document.getElementById('zipcode').value,
+                city: document.getElementById('city').value,
+                country: document.getElementById('country').value
+            },
+            items: cart,
+            totals: { subtotal, shipping, total }
+        };
+        
+        localStorage.setItem('lastOrder', JSON.stringify(order));
+        
+        const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+        orders.push(order);
+        localStorage.setItem('orders', JSON.stringify(orders));
+        
+        localStorage.removeItem('cart');
+        
+        window.location.href = 'confirm.html';
+    });
+}
+
+// ========== INITIALISATION ==========
+document.addEventListener('DOMContentLoaded', () => {
+    updateCartCount();
+    renderCheckout();
+});
+
+// ========== MENU MOBILE ==========
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.querySelector('.nav-links');
+if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+        if (navLinks.style.display === 'flex') {
+            navLinks.style.display = 'none';
+        } else {
+            navLinks.style.display = 'flex';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '70px';
+            navLinks.style.left = '0';
+            navLinks.style.width = '100%';
+            navLinks.style.backgroundColor = 'white';
+            navLinks.style.padding = '1rem';
+            navLinks.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+        }
+    });
+}
+
+     </script>
+    </body>
+</html>
+
+
+

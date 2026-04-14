@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModeHomme - Vêtements pour hommes</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .logo span {
+            color: #2c5f2d;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2c5f2d;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cart-icon {
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: #333;
+            position: relative;
+        }
+
+        #cart-count {
+            background: #2c5f2d;
+            color: white;
+            border-radius: 50%;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.7rem;
+            position: absolute;
+            top: -8px;
+            right: -12px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1617137968427-85924c800c22?w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background: #2c5f2d;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #1e3b1f;
+        }
+
+        .categories, .featured-products {
+            padding: 4rem 5%;
+        }
+
+        .categories h2, .featured-products h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            text-align: center;
+            background: #f9f9f9;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .category-card h3 {
+            margin: 1rem 0;
+        }
+
+        .category-card a {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #2c5f2d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .price {
+            color: #2c5f2d;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+        }
+
+        .btn-cart {
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn-cart:hover {
+            background: #1e3b1f;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 3rem 5%;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #2c5f2d;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1rem;
+            border-top: 1px solid #333;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Mode<span>Homme</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="produits.html">Collection</a></li>
+                <li><a href="produits.html?categorie=chemises">Chemises</a></li>
+                <li><a href="produits.html?categorie=pantalons">Pantalons</a></li>
+                <li><a href="produits.html?categorie=accessoires">Accessoires</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="panier.html" class="cart-icon">
+                    🛒 <span id="cart-count">0</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Élégance et Style </h2>
+            <p>Découvrez notre nouvelle collection automne/hiver</p>
+             <h3><p style=" color :blue">Limarianov shopping </p></h3>
+            <a href="produits.html" class="btn-primary">Acheter maintenant</a>
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2>Nos catégories</h2>
+        <div class="category-grid">
+            <div class="category-card">
+                <img src="12.jpeg" alt="Chemises">
+                <h3>Chemises</h3>
+                <a href="chemises.html">Voir →</a>
+            </div>
+            <div class="category-card">
+                <img src="34.jpg" alt="Pantalons">
+                <h3>Pantalons</h3>
+                <a href="pantalons.html">Voir →</a>
+            </div>
+            <div class="category-card">
+                <img src="gg.jpg" alt="Accessoires">
+                <h3>Accessoires</h3>
+                <a href="accessoires.html">Voir →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-products">
+        <h2>Produits populaires</h2>
+        <div class="products-grid" id="featured-products">
+            <!-- Les produits seront chargés dynamiquement -->
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ModeHomme</h4>
+                <p>Vêtements pour hommes élégants et confortables</p>
+            </div>
+            <div class="footer-section">
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="produits.html">Tous les produits</a></li>
+                    <li><a href="#">À propos</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: limarianov@modehomme.com</p>
+                <p>Tél: +243  83 456 2512</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ModeHomme - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Données des produits
+        const products = [
+            { id: 1, name: "Chemise Blanche Classique", price: 45.99, category: "chemises", image: "005.jpg", description: "Chemise en coton 100%, coupe slim" },
+            { id: 2, name: "Chemise Bleue", price: 49.99, category: "chemises", image: "12.jpeg", description: "Chemise bleu ciel en coton bio" },
+            { id: 3, name: "Chemise Noire", price: 49.99, category: "chemises", image: "13.jpeg", description: "Chemise noire élégante" },
+            { id: 4, name: "Pantalon Chino Beige", price: 59.99, category: "pantalons", image: "32.png", description: "Pantalon chino confortable" },
+           
+        ];
+
+        // Gestion du panier
+        function getCart() {
+            return JSON.parse(localStorage.getItem('cart')) || [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) cartCount.textContent = totalItems;
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            let cart = getCart();
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1,
+                    image: product.image
+                });
+            }
+            
+            saveCart(cart);
+            alert(`${product.name} ajouté au panier !`);
+        }
+
+        function displayProducts(productList, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            container.innerHTML = productList.map(product => `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="price">${product.price.toFixed(2)} €</p>
+                        <button onclick="addToCart(${product.id})" class="btn-cart">
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Menu mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                if (navLinks.style.display === 'flex') {
+                    navLinks.style.display = 'none';
+                } else {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '70px';
+                    navLinks.style.left = '0';
+                    navLinks.style.width = '100%';
+                    navLinks.style.backgroundColor = 'white';
+                    navLinks.style.padding = '1rem';
+                    navLinks.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                    navLinks.style.gap = '1rem';
+                }
+            });
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+            if (document.getElementById('featured-products')) {
+                displayProducts(products.slice(0, 4), 'featured-products');
+            }
+        });
+    </script>
+</body>
+</html>

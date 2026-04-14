@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation - ModeHomme</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .logo span {
+            color: #2c5f2d;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2c5f2d;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cart-icon {
+            text-decoration: none;
+            font-size: 1.2rem;
+            color: #333;
+            position: relative;
+        }
+
+        #cart-count {
+            background: #2c5f2d;
+            color: white;
+            border-radius: 50%;
+            padding: 0.1rem 0.4rem;
+            font-size: 0.7rem;
+            position: absolute;
+            top: -8px;
+            right: -12px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ========== CONFIRMATION ========== */
+        .confirmation-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #2c5f2d;
+            color: white;
+            font-size: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .success-card h2 {
+            color: #2c5f2d;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-card p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-number {
+            background: #f0f2f5;
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .order-number span {
+            font-weight: 600;
+            color: #2c5f2d;
+            font-size: 1.1rem;
+        }
+
+        /* ========== DÉTAILS COMMANDE ========== */
+        .details-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #2c5f2d;
+            display: inline-block;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .info-box h4 {
+            color: #666;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box p {
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        .items-table {
+            width: 100%;
+            margin: 1.5rem 0;
+            border-collapse: collapse;
+        }
+
+        .items-table th {
+            text-align: left;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .items-table td {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .items-table .product-name {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .items-table .product-name img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .total-row {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+        }
+
+        .total-line.grand-total {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #2c5f2d;
+            border-top: 1px solid #ddd;
+            margin-top: 0.5rem;
+            padding-top: 0.8rem;
+        }
+
+        /* ========== BOUTONS ========== */
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #2c5f2d;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: #1e3b1f;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f0f2f5;
+            color: #333;
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e4e8;
+        }
+
+        /* ========== PANIER VIDE ========== */
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: white;
+            border-radius: 24px;
+        }
+
+        .empty-state p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 3rem 5%;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #2c5f2d;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1rem;
+            border-top: 1px solid #333;
+            font-size: 0.8rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .confirmation-container {
+                margin: 1rem auto;
+            }
+            .success-card {
+                padding: 1.5rem;
+            }
+            .details-card {
+                padding: 1rem;
+            }
+            .items-table .product-name img {
+                width: 40px;
+                height: 40px;
+            }
+            .actions {
+                flex-direction: column;
+            }
+            .btn-primary, .btn-secondary {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Mode<span>Homme</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="produits.html">Collection</a></li>
+                <li><a href="chemises.html">Chemises</a></li>
+                <li><a href="pantalons.html">Pantalons</a></li>
+                <li><a href="accessoires.html">Accessoires</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="panier.html" class="cart-icon">
+                    🛒 <span id="cart-count">0</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="confirmation-container" id="confirmation-container">
+        <!-- Le contenu sera chargé dynamiquement -->
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>ModeHomme</h4>
+                <p>Vêtements pour hommes élégants et confortables</p>
+            </div>
+            <div class="footer-section">
+                <h4>Liens rapides</h4>
+                <ul>
+                    <li><a href="produits.html">Tous les produits</a></li>
+                    <li><a href="#">À propos</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: limarianov@modehomme.com</p>
+                <p>Tél: +243 83 456 2512 </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ModeHomme - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== FONCTIONS PANIER ==========
+        function getCart() {
+            return JSON.parse(localStorage.getItem('cart')) || [];
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) cartCount.textContent = totalItems;
+        }
+
+        // ========== AFFICHAGE DE LA CONFIRMATION ==========
+        function displayConfirmation() {
+            const container = document.getElementById('confirmation-container');
+            
+            // Récupérer la dernière commande
+            const lastOrder = localStorage.getItem('lastOrder');
+            
+            console.log("Vérification - lastOrder:", lastOrder);
+            
+            // Si pas de commande, afficher un message
+            if (!lastOrder) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="success-icon" style="background:#ccc;">❓</div>
+                        <h2>Aucune commande trouvée</h2>
+                        <p>Vous n'avez pas encore passé de commande.</p>
+                        <a href="produits.html" class="btn-primary">🛍️ Découvrir nos produits</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            const order = JSON.parse(lastOrder);
+            
+            // Formater la date
+            const orderDate = new Date(order.date);
+            const formattedDate = orderDate.toLocaleDateString('fr-FR', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            // Afficher les détails de la commande
+            container.innerHTML = `
+                <div class="success-card">
+                    <div class="success-icon">✓</div>
+                    <h2>Merci pour votre commande !</h2>
+                    <p>Votre commande a été confirmée avec succès.</p>
+                    <div class="order-number">
+                        <span>📦 Commande n° ${order.id}</span>
+                    </div>
+                    <p>Un email de confirmation a été envoyé à <strong>${order.customer.email}</strong></p>
+                </div>
+                
+                <div class="details-card">
+                    <h3 class="section-title">📋 Détails de la commande</h3>
+                    
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <h4>DATE DE COMMANDE</h4>
+                            <p>${formattedDate}</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>STATUT</h4>
+                            <p style="color:#2c5f2d;">✓ Confirmée</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="section-title" style="margin-top: 1rem;">📍 Adresse de livraison</h3>
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <h4>LIVRAISON</h4>
+                            <p>${order.customer.firstname} ${order.customer.lastname}</p>
+                            <p>${order.address.address}</p>
+                            <p>${order.address.zipcode} ${order.address.city}</p>
+                            <p>${order.address.country}</p>
+                        </div>
+                        <div class="info-box">
+                            <h4>CONTACT</h4>
+                            <p>📞 ${order.customer.phone}</p>
+                            <p>✉️ ${order.customer.email}</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="section-title" style="margin-top: 1rem;">📦 Articles commandés</h3>
+                    <table class="items-table">
+                        <thead>
+                            <tr><th>Produit</th><th>Prix unitaire</th><th>Quantité</th><th>Total</th></tr>
+                        </thead>
+                        <tbody>
+                            ${order.items.map(item => `
+                                <tr>
+                                    <td>
+                                        <div class="product-name">
+                                            <img src="${item.image}" onerror="this.src='https://via.placeholder.com/50'">
+                                            <span>${item.name}</span>
+                                        </div>
+                                    </td>
+                                    <td>${item.price.toFixed(2)} €</td>
+                                    <td>${item.quantity}</td>
+                                    <td>${(item.price * item.quantity).toFixed(2)} €</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    
+                    <div class="total-row">
+                        <div class="total-line">
+                            <span>Sous-total</span>
+                            <span>${order.totals.subtotal.toFixed(2)} €</span>
+                        </div>
+                        <div class="total-line">
+                            <span>Livraison</span>
+                            <span>${order.totals.shipping === 0 ? 'Gratuite' : order.totals.shipping.toFixed(2) + ' €'}</span>
+                        </div>
+                        <div class="total-line grand-total">
+                            <span>Total TTC</span>
+                            <span>${order.totals.total.toFixed(2)} €</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <a href="index.html" class="btn-primary">🏠 Retour à l'accueil</a>
+                    <a href="produits.html" class="btn-secondary">🛍️ Continuer mes achats</a>
+                </div>
+            `;
+        }
+        
+        // ========== MENU MOBILE ==========
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.querySelector('.nav-links');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                if (navLinks.style.display === 'flex') {
+                    navLinks.style.display = 'none';
+                } else {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '70px';
+                    navLinks.style.left = '0';
+                    navLinks.style.width = '100%';
+                    navLinks.style.backgroundColor = 'white';
+                    navLinks.style.padding = '1rem';
+                    navLinks.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                    navLinks.style.gap = '1rem';
+                }
+            });
+        }
+        
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+            displayConfirmation();
+        });
+    </script>
+</body>
+</html>
